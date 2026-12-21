@@ -1,0 +1,160 @@
+# copy to config/profile.yaml (gitignored) and fill in your own values.
+# every skill reads this file first; anything personal lives here, never in the skills.
+# all values below are fictional examples.
+
+identity:
+  full_name: Alex Example
+  # the name used in file names and subject lines
+  display_name: Alex Example
+  # the address applications and outreach are sent from
+  email: alex.example@example.com
+  linkedin_url: https://www.linkedin.com/in/alex-example
+  website: https://alex.example.dev
+  github_handle: alex-example
+  # signature appended to outreach emails
+  email_signature: |
+    Alex Example
+    https://www.linkedin.com/in/alex-example | https://alex.example.dev
+  # only typed into forms that require it; never in letters or resumes
+  mailing_address: ""
+  years_of_experience_phrase: "more than eight years"
+
+availability:
+  # "immediately", a date (YYYY-MM-DD), or a notice period
+  start: "2 weeks notice"
+
+targets:
+  # each track is a family of roles the search screens for
+  tracks:
+    - name: applied-ai
+      titles: [AI Engineer, Applied AI Engineer, LLM Engineer, ML Platform Engineer]
+    - name: software-engineering
+      titles: [Senior Software Engineer, Backend Engineer, Full-Stack Engineer, Platform Engineer]
+  seniority: [senior, staff]
+  employment_types: [full_time, contract]
+  excluded_sectors: []
+  # skip postings whose application needs a recorded video
+  defer_video_roles: true
+
+location:
+  # IANA name of the user's own timezone
+  timezone: Europe/Lisbon
+  country: Portugal
+  remote_only: true
+  # regions a posting may restrict hiring to and still be eligible
+  eligible_regions: [worldwide, EMEA, Europe, Portugal]
+  work_hours:
+    # the team timezone most postings expect overlap with
+    reference_timezone: America/New_York
+    # the longest overlap with reference business hours the user will commit to
+    max_overlap_hours: 4
+    # the user's own local window for live meetings (24h clock)
+    earliest_local: "09:00"
+    latest_local: "21:00"
+    # true rules out roles that need presence through the user's night
+    no_night_shifts: true
+
+pay:
+  currency: USD
+  # the walk-away numbers; private, never written into letters or notes
+  floor:
+    hourly: 50
+    monthly: 8000
+    annual: 96000
+  # contractor and hourly roles get this uplift over employee-equivalent market numbers
+  contract_uplift_pct: [20, 30]
+  # numbers the user approved for forms that force a figure; empty means ask every time
+  approved_numbers:
+    hourly_min: null
+    hourly_max: null
+    annual: null
+  # never disclose current or previous pay; when a field forces one, use this band
+  salary_history_fallback: ""
+
+boards:
+  # true turns a source on for the search; logged_in marks boards the job browser is signed in to
+  linkedin: { enabled: true, logged_in: true }
+  wellfound: { enabled: true, logged_in: true }
+  google_site_search: { enabled: true }
+  himalayas: { enabled: true }
+  remoteok: { enabled: true }
+  weworkremotely: { enabled: true }
+  remotive: { enabled: true }
+  arc_dev: { enabled: false, logged_in: false }
+  hackernews_who_is_hiring: { enabled: true }
+  ats_company_boards: { enabled: true }   # greenhouse, lever, ashby public apis
+  github_hiring_posts: { enabled: true }  # needs gh
+  brave_search: { enabled: false }        # needs a brave search api key
+  # extra boards for the user's country or niche, each { name, url, notes }
+  regional_boards: []
+  # companies whose ats boards the daily scan polls, each { company, ats, slug }
+  watch_companies: []
+
+search:
+  min_shortlist: 10
+  max_parallel_agents: 5
+
+submission:
+  # user_submits: the user clicks submit on every application
+  # assisted: the orchestrating session may submit a named role after the user approves
+  #           its exact text, pay figure and every form answer
+  mode: user_submits
+  allow_linkedin_easy_apply: false
+  # roles that ask for any video are always submitted by the user
+  video_roles: user_only
+  # send email applications (a published jobs inbox) from the identity email after approval
+  email_applications: true
+
+review:
+  # local: packages are reviewed from the workspace folders
+  # gdrive: packages are also uploaded to a private google drive folder through rclone
+  mode: local
+  gdrive:
+    rclone_remote: ""          # e.g. "gdrive:"
+    private_folder: ""         # path or folder id for review copies
+    public_folder: ""          # only for files the user approved to share by link
+
+outreach:
+  enabled: true
+  people_per_company: [3, 5]
+  # email first whenever a verified address exists
+  email_first: true
+  linkedin:
+    note_max_chars: 200
+    notes_per_month: 5
+    requests_per_session: 20
+    # lowercase: casual all-lowercase notes except proper nouns and acronyms
+    note_casing: lowercase
+  followups_per_person: 1
+  tools:
+    apollo: false
+    # key files are read only at call time; an env var works too
+    hunter_key_file: ~/.config/hunter/api.key      # or HUNTER_API_KEY
+    brave_key_file: ~/.config/brave-search/api.key # or BRAVE_SEARCH_API_KEY
+
+writing_style:
+  # short notes that shape every letter, answer and message
+  voice:
+    - short sentences, active voice, plain words
+    - warm and quietly confident; one light touch of humour at most
+    - no idioms or clever turns of phrase
+  banned_words: [thrilled, excited, passionate, leverage, synergy, "hope this finds you well"]
+  # how employers are introduced in letters
+  employer_phrase: "In my experience at <Employer>, ..."
+  subject_line_format: "<Role> Application - <display_name>"
+  # terms the user never wants in their materials, with the replacement
+  term_rules: []
+  # facts about the user's history that every package must respect
+  resume_rules:
+    - keep job titles and dates exactly as in the base resume
+  # how to answer "why are you leaving" when a form or interview asks
+  leaving_reason: ""
+
+browser:
+  # name of the playwright mcp server that holds the logged-in job-search profile
+  mcp_name: playwright-jobs
+  profile_dir: ~/.cache/playwright-jobs-profile
+
+paths:
+  # private workspace for packages, trackers and evidence; gitignored when inside this repo
+  workspace: ./career

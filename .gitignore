@@ -1,0 +1,23 @@
+# private workspace: packages, trackers, evidence and resumes
+career/
+
+# personal config and secrets
+config/profile.yaml
+.env
+.env.*
+*.key
+*.pem
+
+# tracker data, wherever it lives
+crm/*.jsonl
+crm/*.jsonl.*
+**/crm/data/
+touches.jsonl
+people.jsonl
+applications.jsonl
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

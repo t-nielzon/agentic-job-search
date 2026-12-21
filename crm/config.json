@@ -1,0 +1,12 @@
+{
+  "accepted_followup_days": 2,
+  "email_followup_working_days": 5,
+  "recruiter_nudge_days": 7,
+  "connection_drop_days": 14,
+  "application_nudge_working_days": 10,
+  "interview_thank_you_days": 1,
+  "next_date_grace_days": 2,
+  "email_note_min_days": 1,
+  "email_note_max_days": 2,
+  "linkedin_note_after_email": false
+}
